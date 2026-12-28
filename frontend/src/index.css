@@ -1,0 +1,13 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #1f2933;
+  background: #fff;
+}
+
+body {
+  margin: 0;
+}
+
+button {
+  padding: 6px 10px;
+}

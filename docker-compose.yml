@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: techforce-postgres
+    environment:
+      POSTGRES_USER: techforce
+      POSTGRES_PASSWORD: techforce
+      POSTGRES_DB: techforce
+    ports:
+      - "5432:5432"
+    volumes:
+      - techforce_pgdata:/var/lib/postgresql/data
+      - ./scripts/postgres-init.sql:/docker-entrypoint-initdb.d/postgres-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U techforce -d techforce"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  techforce_pgdata:

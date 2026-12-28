@@ -1,0 +1,64 @@
+---
+description: Engineering standards for the TechForce assessment
+alwaysApply: true
+---
+
+# Project Context
+
+Build a recruiting platform using:
+- Python, FastAPI, Pydantic v2
+- SQLAlchemy 2.x
+- PostgreSQL
+- React, TypeScript, Vite
+- pytest
+
+# Architecture
+
+- Follow a modular monolith architecture.
+- Separate API, schemas, services, repositories and models.
+- Keep business logic outside API route handlers.
+- Use dependency injection where appropriate.
+- Use explicit types and clear interfaces.
+
+# Database and Security
+
+- Use parameterized queries or SQLAlchemy ORM.
+- Never construct SQL using string interpolation.
+- Enforce recruiter region scoping in database queries.
+- Unknown recruiters must receive HTTP 403.
+- Use database constraints for uniqueness and integrity.
+- Use transactions for imports.
+- Never execute or evaluate CSV contents.
+
+# Data Validation
+
+- Use Pydantic v2.
+- Normalize before persistence.
+- Never silently discard invalid records.
+- Return row-level rejection reasons.
+- Preserve Unicode.
+- Document normalization and merge policies.
+
+# Performance
+
+- Batch database writes.
+- Never insert records one at a time in a loop.
+- Apply pagination at database level.
+- Avoid unnecessary database queries.
+
+# Testing
+
+- Write tests for business rules, edge cases,
+  authorization and security.
+- Use PostgreSQL for integration tests.
+- Test actual HTTP behavior.
+- Do not weaken tests to make implementation pass.
+
+# Development Rules
+
+- Do not modify unrelated files.
+- Do not introduce unnecessary dependencies.
+- Do not rewrite working code without justification.
+- Explain architectural decisions.
+- Show a summary of files changed.
+- Never claim tests pass without executing them.
